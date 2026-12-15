@@ -1,0 +1,59 @@
+body {
+  margin: 0;
+}
+
+.players-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 2px solid black;
+  padding: 5px 10px;
+}
+
+#top-players {
+  display: flex;
+  gap: 12px;
+}
+
+#players-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+#players-panel {
+  position: absolute;
+  right: 10px;
+  top: 45px;
+  width: 180px;
+  border: 1px solid black;
+  background: white;
+  padding: 10px;
+}
+
+#players-list {
+  list-style: none;
+  padding: 0;
+}
+
+#players-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+
+.status {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.online {
+  background: green;
+}
+
+.offline {
+  background: gray;
+}

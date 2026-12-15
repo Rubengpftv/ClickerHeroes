@@ -4,8 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <header class="players-header">
+      <div id="top-players"></div>
+
+      <button id="players-toggle" aria-label="Mostrar jugadores">☰</button>
+    </header>
+
+    <aside id="players-panel" hidden>
+      <h3>Jugadores</h3>
+      <ul id="players-list"></ul>
+    </aside>
+
+    <main>
+      <!-- Aquí irá el boss -->
+    </main>
     <script src="/socket.io/socket.io.js"></script>
     <script src="client.js"></script>
   </body>

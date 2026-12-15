@@ -3,7 +3,7 @@
     {
       "id": 1,
       "name": "Jabalí salvaje",
-      "hp": 100,
+      "hp": 37,
       "maxhp": 100,
       "avatar": "image.png"
     },
@@ -192,10 +192,46 @@
   ],
   "players": [
     {
-      "id": "ee05dc3e-2b51-4ce7-93a5-fd48f2df997e",
+      "id": "7dcd4e49-0f0a-46f6-8d60-3b931802e82d",
+      "name": "ruben",
+      "level": 1,
+      "color": "#3498db",
+      "score": 24
+    },
+    {
+      "id": "a1169ee8-3c21-459b-8417-869ea63e4551",
       "name": "juan",
       "level": 1,
-      "color": "#3498db"
+      "color": "#3498db",
+      "score": 21
+    },
+    {
+      "id": "edbb7923-571d-40ae-bf3b-e88bd1fb0688",
+      "name": "asd",
+      "level": 1,
+      "color": "#3498db",
+      "score": 11
+    },
+    {
+      "id": "55f94ba3-df9b-400b-8fcd-6f2b26979cf7",
+      "name": "pedro",
+      "level": 1,
+      "color": "#3498db",
+      "score": 0
+    },
+    {
+      "id": "85925cb5-6b81-4dd1-98c5-862c522aecdd",
+      "name": "pepito",
+      "level": 1,
+      "color": "#3498db",
+      "score": 0
+    },
+    {
+      "id": "e70ec6e1-908c-4d18-9fc4-bbb6d844c538",
+      "name": "carlos",
+      "level": 1,
+      "color": "#3498db",
+      "score": 0
     }
   ]
 }
