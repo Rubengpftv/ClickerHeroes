@@ -1,3 +1,5 @@
+import renderBoss from "./js/renderBoss.js";
+
 const socket = io();
 const playerName = prompt("Introduce tu nombre de jugador:");
 let isRegistered = false;
@@ -38,8 +40,10 @@ document.addEventListener("click", () => {
 socket.on("playerClick", (playerId) => {
   console.log("Otro jugador ha hecho click:", playerId);
 });
+
 socket.on("bossUpdate", (boss) => {
   console.log("Boss recibido:", boss);
+  renderBoss(boss);
 });
 
 socket.on("playersUpdate", (players) => {

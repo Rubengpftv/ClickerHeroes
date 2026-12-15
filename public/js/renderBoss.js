@@ -1,0 +1,16 @@
+function renderBoss(boss) {
+  document.getElementById("boss-name").textContent = boss.name;
+
+  const avatar = document.getElementById("boss-avatar");
+  avatar.src = boss.avatar;
+
+  document.getElementById("boss-hp").textContent =
+    `${boss.hp} / ${boss.maxhp} HP`;
+
+  const healthPercentage = (boss.hp / boss.maxhp) * 100;
+
+  document.getElementById("boss-health-bar").style.width =
+    `${healthPercentage}%`;
+}
+
+export default renderBoss;

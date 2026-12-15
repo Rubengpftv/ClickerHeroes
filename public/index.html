@@ -19,9 +19,18 @@
     </aside>
 
     <main>
-      <!-- Aquí irá el boss -->
+      <section id="boss-container">
+        <h2 id="boss-name"></h2>
+
+        <img id="boss-avatar" alt="Jefe actual" />
+        <div id="boss-health">
+          <div id="boss-health-bar"></div>
+        </div>
+
+        <p id="boss-hp"></p>
+      </section>
     </main>
     <script src="/socket.io/socket.io.js"></script>
-    <script src="client.js"></script>
+    <script type="module" src="client.js"></script>
   </body>
 </html>
