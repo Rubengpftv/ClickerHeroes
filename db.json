@@ -3,7 +3,7 @@
     {
       "id": 1,
       "name": "Jabalí salvaje",
-      "hp": 37,
+      "hp": 26,
       "maxhp": 100,
       "avatar": "image.png"
     },
@@ -196,7 +196,7 @@
       "name": "ruben",
       "level": 1,
       "color": "#3498db",
-      "score": 24
+      "score": 35
     },
     {
       "id": "a1169ee8-3c21-459b-8417-869ea63e4551",

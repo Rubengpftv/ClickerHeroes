@@ -1,28 +1,19 @@
 const express = require("express");
 const { createServer } = require("node:http");
-const { join } = require("node:path");
 const { Server } = require("socket.io");
-const dbPath = join(__dirname, "db.json");
-const fs = require("node:fs");
-const db = JSON.parse(fs.readFileSync(dbPath, "utf8"));
-const normalizeName = require("./utils/normalizeName");
-const {
-  isPlayerConnected,
-  getOrCreatePlayer,
-  incrementPlayerScore,
-} = require("./services/playerService");
-const broadcastPlayers = require("./sockets/playerBroadcaster");
+const { loadDatabase } = require("./services/databaseService");
+const { join } = require("node:path");
 const registerPlayerEvents = require("./sockets/playerEvents");
 
 const app = express();
 const server = createServer(app);
 const io = new Server(server);
+const db = loadDatabase();
 
 let currentBoss = db.bosses[0];
 let connectedPlayers = [];
 const state = {
   db,
-  dbPath,
   connectedPlayers,
   currentBoss,
 };

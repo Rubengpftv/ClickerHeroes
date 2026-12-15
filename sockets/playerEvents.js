@@ -1,4 +1,3 @@
-const fs = require("node:fs");
 const {
   isPlayerConnected,
   getOrCreatePlayer,
@@ -7,9 +6,10 @@ const {
 
 const broadcastPlayers = require("./playerBroadcaster");
 const { damageBoss } = require("../services/bossService");
+const { saveDatabase } = require("../services/databaseService");
 
 function registerPlayerEvents(io, socket, state) {
-  const { db, dbPath, connectedPlayers, currentBoss } = state;
+  const { db, connectedPlayers, currentBoss } = state;
 
   console.log("Jugador conectado:", socket.id);
 
@@ -32,7 +32,7 @@ function registerPlayerEvents(io, socket, state) {
     const { player, changed } = getOrCreatePlayer(db.players, name);
 
     if (changed) {
-      fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+      saveDatabase(db);
     }
 
     socket.data.playerId = player.id;
@@ -59,8 +59,7 @@ function registerPlayerEvents(io, socket, state) {
 
     damageBoss(currentBoss);
 
-    fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
-
+    saveDatabase(db);
     console.log(`${player.name}: ${player.score} puntos`);
 
     broadcastPlayers(io, db.players, connectedPlayers);
