@@ -9,8 +9,7 @@ const { damageBoss } = require("../services/bossService");
 const { saveDatabase } = require("../services/databaseService");
 
 function registerPlayerEvents(io, socket, state) {
-  const { db, connectedPlayers, currentBoss } = state;
-
+  const { db, connectedPlayers } = state;
   console.log("Jugador conectado:", socket.id);
 
   //Evento nombre
@@ -101,16 +100,37 @@ function registerPlayerEvents(io, socket, state) {
       return;
     }
 
-    damageBoss(currentBoss);
+    const result = damageBoss(state.currentBoss);
 
     saveDatabase(db);
+
     console.log(`${player.name}: ${player.score} puntos`);
 
     broadcastPlayers(io, db.players, connectedPlayers);
-    io.emit("bossUpdate", currentBoss);
+
+    io.emit("bossUpdate", state.currentBoss);
+
+    if (result.defeated) {
+      io.emit("bossDefeated", state.currentBoss);
+
+      const nextBoss = db.bosses.find(
+        (boss) => boss.id === state.currentBoss.id + 1,
+      );
+
+      if (!nextBoss) {
+        console.log("¡Todos los jefes han sido derrotados!");
+        return;
+      }
+
+      state.currentBoss = nextBoss;
+
+      io.emit("newBoss", state.currentBoss);
+
+      saveDatabase(db);
+    }
   });
 
-  socket.emit("bossUpdate", currentBoss);
+  socket.emit("bossUpdate", state.currentBoss);
   //Evento de desconexion
   socket.on("disconnect", () => {
     const playerId = socket.data.playerId;

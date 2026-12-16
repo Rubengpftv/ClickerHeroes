@@ -10,9 +10,9 @@
     {
       "id": 2,
       "name": "Ladrón",
-      "hp": 150,
+      "hp": 135,
       "maxhp": 150,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/ladron.gif"
     },
     {
       "id": 3,
@@ -211,7 +211,7 @@
       "name": "asd",
       "level": 1,
       "color": "#3498db",
-      "score": 40,
+      "score": 156,
       "avatar": "warrior"
     },
     {

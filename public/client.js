@@ -41,6 +41,15 @@ socket.on("bossUpdate", (boss) => {
   renderBoss(boss);
 });
 
+socket.on("bossDefeated", (boss) => {
+  console.log(`¡${boss.name} ha sido derrotado!`);
+});
+
+socket.on("newBoss", (boss) => {
+  console.log(`¡Ha aparecido un nuevo jefe: ${boss.name}!`);
+  renderBoss(boss);
+});
+
 socket.on("playersUpdate", (players) => {
   console.log("Jugadores recibidos:", players);
 
