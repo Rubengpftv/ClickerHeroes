@@ -14,23 +14,33 @@ function registerPlayerEvents(io, socket, state) {
   console.log("Jugador conectado:", socket.id);
 
   //Evento nombre
-  socket.on("registerPlayer", (playerName) => {
-    console.log("REGISTRO RECIBIDO:", playerName, socket.id);
-    const name = playerName?.trim();
+  socket.on("registerPlayer", (playerData) => {
+    const name =
+      typeof playerData?.name === "string" ? playerData.name.trim() : "";
+
+    const avatar = playerData?.avatar;
+    const validAvatars = ["warrior", "mage", "archer", "druid"];
+    // Evitar registrar dos veces el mismo socket
+    if (socket.data.playerId) return;
+
+    if (!validAvatars.includes(avatar)) {
+      socket.emit(
+        "registrationError",
+        "El personaje seleccionado no es válido.",
+      );
+      return;
+    }
     //Si el campo esta vacio salta error
     if (!name) {
       return socket.emit("registrationError", "El nombre no puede estar vacío");
     }
-    // Evitar registrar dos veces el mismo socket
-    if (socket.data.playerId) return;
     //Si aya existe como player conectado salta error
     const alreadyConnected = isPlayerConnected(connectedPlayers, name);
 
     if (alreadyConnected) {
       return socket.emit("registrationError", "Este jugador ya está conectado");
     }
-    const { player, changed } = getOrCreatePlayer(db.players, name);
-
+    const { player, changed } = getOrCreatePlayer(db.players, name, avatar);
     if (changed) {
       saveDatabase(db);
     }
@@ -41,6 +51,7 @@ function registerPlayerEvents(io, socket, state) {
       id: player.id,
       name: player.name,
       socketId: socket.id,
+      avatar: player.avatar,
     });
     broadcastPlayers(io, db.players, connectedPlayers);
     socket.emit("registrationSuccess");

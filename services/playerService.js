@@ -16,7 +16,7 @@ function findPlayerByName(players, name) {
 }
 
 //Busca jugador por nombre y edita, sino existe, lo crea, si no tiene score, le crea el campo a 0
-function getOrCreatePlayer(players, name) {
+function getOrCreatePlayer(players, name, avatar) {
   let player = findPlayerByName(players, name);
   let changed = false;
 
@@ -30,6 +30,12 @@ function getOrCreatePlayer(players, name) {
     };
 
     players.push(player);
+    changed = true;
+  }
+
+  // Actualizar avatar si ha cambiado o todavía no existe.
+  if (player.avatar !== avatar) {
+    player.avatar = avatar;
     changed = true;
   }
 

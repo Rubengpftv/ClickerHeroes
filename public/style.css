@@ -100,3 +100,83 @@ body {
 #boss-hp {
   margin-top: 8px;
 }
+
+#avatar-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+#avatar-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  width: min(90%, 450px);
+  padding: 30px;
+
+  background-color: #222;
+  color: white;
+  border: 2px solid #555;
+  border-radius: 12px;
+}
+
+#avatar-modal[hidden] {
+  display: none;
+}
+
+#avatar-options {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+#avatar-options button {
+  width: 120px;
+  height: 160px;
+
+  background-image: url("/Imagenes/avatar-selection.webp");
+  background-repeat: no-repeat;
+  background-size: 480px 160px;
+
+  border: 3px solid transparent;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+#avatar-options button:nth-child(1) {
+  background-position: 0 0;
+}
+
+#avatar-options button:nth-child(2) {
+  background-position: -120px 0;
+}
+
+#avatar-options button:nth-child(3) {
+  background-position: -240px 0;
+}
+
+#avatar-options button:nth-child(4) {
+  background-position: -360px 0;
+}
+
+#avatar-options button:hover {
+  transform: scale(1.08);
+}
+
+#avatar-options button.selected {
+  border: 3px solid #e6b84a;
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(230, 184, 74, 0.6);
+}

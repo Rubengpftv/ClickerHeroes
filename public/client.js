@@ -1,9 +1,12 @@
 import renderBoss from "./js/renderBoss.js";
+import setupPlayerRegister from "./js/playerRegister.js";
 
 const socket = io();
-const playerName = prompt("Introduce tu nombre de jugador:");
 let isRegistered = false;
 
+setupPlayerRegister(socket, () => {
+  isRegistered = true;
+});
 // Muestra los tres jugadores con mayor puntuación.
 function renderTopPlayers(players) {
   const topPlayers = document.getElementById("top-players");
@@ -18,16 +21,6 @@ function renderTopPlayers(players) {
     topPlayers.appendChild(playerElement);
   });
 }
-
-socket.on("registrationSuccess", () => {
-  isRegistered = true;
-  console.log("Registro completado. Ya puedes jugar.");
-});
-
-socket.on("registrationError", (message) => {
-  alert(message);
-  console.error("Error de registro:", message);
-});
 
 console.log("Cliente conectado a Socket.IO");
 
@@ -54,7 +47,4 @@ socket.on("playersUpdate", (players) => {
 
 socket.on("connect", () => {
   console.log("Socket conectado:", socket.id);
-  console.log("Registrando jugador:", playerName);
-
-  socket.emit("registerPlayer", playerName);
 });

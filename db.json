@@ -3,7 +3,7 @@
     {
       "id": 1,
       "name": "Jabalí salvaje",
-      "hp": 0,
+      "hp": 81,
       "maxhp": 100,
       "avatar": "/Imagenes/Jabali.gif"
     },
@@ -196,7 +196,8 @@
       "name": "ruben",
       "level": 1,
       "color": "#3498db",
-      "score": 61
+      "score": 63,
+      "avatar": "archer"
     },
     {
       "id": "a1169ee8-3c21-459b-8417-869ea63e4551",
@@ -232,6 +233,14 @@
       "level": 1,
       "color": "#3498db",
       "score": 0
+    },
+    {
+      "id": "eb041ada-9e71-4eb3-b659-54c94de06890",
+      "name": "avatar",
+      "level": 1,
+      "color": "#3498db",
+      "score": 17,
+      "avatar": "warrior"
     }
   ]
 }

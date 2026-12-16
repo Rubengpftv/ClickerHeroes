@@ -2,9 +2,7 @@
 function broadcastPlayers(io, players, connectedPlayers) {
   const playersList = players.map((player) => ({
     ...player,
-    online: connectedPlayers.some(
-      (connected) => connected.id === player.id,
-    ),
+    online: connectedPlayers.some((connected) => connected.id === player.id),
   }));
 
   playersList.sort((a, b) => b.score - a.score);
@@ -13,6 +11,7 @@ function broadcastPlayers(io, players, connectedPlayers) {
     "Estado de jugadores:",
     playersList.map((player) => ({
       name: player.name,
+      avatar: player.avatar,
       score: player.score,
       online: player.online,
     })),
