@@ -1,5 +1,6 @@
 import renderBoss from "./js/renderBoss.js";
 import setupPlayerRegister from "./js/playerRegister.js";
+import renderPlayers from "./js/renderPlayers.js";
 
 const socket = io();
 let isRegistered = false;
@@ -24,9 +25,10 @@ function renderTopPlayers(players) {
 
 console.log("Cliente conectado a Socket.IO");
 
-document.addEventListener("click", () => {
-  if (!isRegistered) return;
+const bossContainer = document.getElementById("boss-container");
 
+bossContainer.addEventListener("click", () => {
+  if (!isRegistered) return;
   socket.emit("playerClick");
 });
 
@@ -42,6 +44,7 @@ socket.on("bossUpdate", (boss) => {
 socket.on("playersUpdate", (players) => {
   console.log("Jugadores recibidos:", players);
 
+  renderPlayers(players, socket);
   renderTopPlayers(players);
 });
 

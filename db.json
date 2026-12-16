@@ -3,7 +3,7 @@
     {
       "id": 1,
       "name": "Jabalí salvaje",
-      "hp": 81,
+      "hp": 0,
       "maxhp": 100,
       "avatar": "/Imagenes/Jabali.gif"
     },
@@ -196,8 +196,8 @@
       "name": "ruben",
       "level": 1,
       "color": "#3498db",
-      "score": 63,
-      "avatar": "archer"
+      "score": 86,
+      "avatar": "warrior"
     },
     {
       "id": "a1169ee8-3c21-459b-8417-869ea63e4551",
@@ -211,7 +211,8 @@
       "name": "asd",
       "level": 1,
       "color": "#3498db",
-      "score": 11
+      "score": 40,
+      "avatar": "warrior"
     },
     {
       "id": "55f94ba3-df9b-400b-8fcd-6f2b26979cf7",
@@ -241,6 +242,78 @@
       "color": "#3498db",
       "score": 17,
       "avatar": "warrior"
+    },
+    {
+      "id": "1adbad16-d048-4177-83b0-8ed34c2af871",
+      "name": "qwe",
+      "level": 1,
+      "color": "#3498db",
+      "score": 31,
+      "avatar": "mage"
+    },
+    {
+      "id": "8f47aeeb-63d4-4bde-86f7-89069d4e752a",
+      "name": "dsa",
+      "level": 1,
+      "color": "#3498db",
+      "score": 3,
+      "avatar": "archer"
+    },
+    {
+      "id": "f008885e-6cad-458d-8a72-45800ce4945f",
+      "name": "ert",
+      "level": 1,
+      "color": "#3498db",
+      "score": 1,
+      "avatar": "druid"
+    },
+    {
+      "id": "a51e4821-28ed-43e1-834a-107592eab669",
+      "name": "ertdf",
+      "level": 1,
+      "color": "#3498db",
+      "score": 0,
+      "avatar": "warrior"
+    },
+    {
+      "id": "d520c21c-9418-4737-99f5-ad06738a1b15",
+      "name": "yui",
+      "level": 1,
+      "color": "#3498db",
+      "score": 0,
+      "avatar": "mage"
+    },
+    {
+      "id": "e0c3ef87-14fb-4e16-8e23-bcd14152db7c",
+      "name": "fgh",
+      "level": 1,
+      "color": "#3498db",
+      "score": 0,
+      "avatar": "mage"
+    },
+    {
+      "id": "469bec9c-59ff-4d59-a511-07436ca62d32",
+      "name": "hg",
+      "level": 1,
+      "color": "#3498db",
+      "score": 0,
+      "avatar": "mage"
+    },
+    {
+      "id": "69d72921-20e3-4cb6-bf2a-1696df9b0c9f",
+      "name": "mnb",
+      "level": 1,
+      "color": "#3498db",
+      "score": 0,
+      "avatar": "archer"
+    },
+    {
+      "id": "ee58cc15-c42f-4c3b-8b9d-cb1338034fba",
+      "name": "wer",
+      "level": 1,
+      "color": "#3498db",
+      "score": 0,
+      "avatar": "druid"
     }
   ]
 }

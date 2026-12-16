@@ -1,9 +1,16 @@
 // Prepara y envía la lista de jugadores con su estado de conexión.
 function broadcastPlayers(io, players, connectedPlayers) {
-  const playersList = players.map((player) => ({
-    ...player,
-    online: connectedPlayers.some((connected) => connected.id === player.id),
-  }));
+  const playersList = players.map((player) => {
+    const connectedPlayer = connectedPlayers.find(
+      (connected) => connected.id === player.id,
+    );
+
+    return {
+      ...player,
+      slot: connectedPlayer?.slot ?? null,
+      online: Boolean(connectedPlayer),
+    };
+  });
 
   playersList.sort((a, b) => b.score - a.score);
 

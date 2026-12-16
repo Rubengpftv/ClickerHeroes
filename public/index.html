@@ -28,11 +28,7 @@
             data-avatar="warrior"
             aria-label="Guerrero"
           ></button>
-          <button
-            type="button"
-            data-avatar="mage"
-            aria-label="Mago"
-          ></button>
+          <button type="button" data-avatar="mage" aria-label="Mago"></button>
           <button
             type="button"
             data-avatar="archer"
@@ -58,16 +54,19 @@
       <ul id="players-list"></ul>
     </aside>
 
-    <main>
-      <section id="boss-container">
-        <h2 id="boss-name"></h2>
+    <main id="game-arena">
+      <div id="players-container"></div>
 
-        <img id="boss-avatar" alt="Jefe actual" />
+      <section id="boss-container">
         <div id="boss-health">
           <div id="boss-health-bar"></div>
         </div>
 
         <p id="boss-hp"></p>
+
+        <h2 id="boss-name"></h2>
+
+        <img id="boss-avatar" alt="Jefe actual" />
       </section>
     </main>
     <script src="/socket.io/socket.io.js"></script>

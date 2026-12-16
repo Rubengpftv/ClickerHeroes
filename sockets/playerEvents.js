@@ -47,16 +47,49 @@ function registerPlayerEvents(io, socket, state) {
 
     socket.data.playerId = player.id;
     console.log("PLAYER ID ASIGNADO:", socket.data.playerId);
+    const nextPlayerCount = connectedPlayers.length + 1;
+
+    const slotCount = nextPlayerCount <= 1 ? 3 : nextPlayerCount <= 3 ? 6 : 15;
+
+    const occupiedSlots = new Set(
+      connectedPlayers.map((player) => player.slot),
+    );
+
+    const slot = Array.from({ length: slotCount }, (_, index) => index).find(
+      (index) => !occupiedSlots.has(index),
+    );
+
     connectedPlayers.push({
       id: player.id,
       name: player.name,
       socketId: socket.id,
       avatar: player.avatar,
+      slot,
     });
     broadcastPlayers(io, db.players, connectedPlayers);
     socket.emit("registrationSuccess");
     console.log("Jugador registrado:", player.name, socket.id);
     console.log("Conectados:", connectedPlayers.length);
+  });
+
+  // Evento para cambiar de slot
+  socket.on("movePlayer", (targetSlot) => {
+    const player = connectedPlayers.find(
+      (player) => player.id === socket.data.playerId,
+    );
+
+    if (!player) return;
+
+    // Comprobar que el slot de destino está libre
+    const occupied = connectedPlayers.some(
+      (connected) => connected.slot === targetSlot,
+    );
+
+    if (occupied) return;
+
+    player.slot = targetSlot;
+
+    broadcastPlayers(io, db.players, connectedPlayers);
   });
 
   //evento de click
