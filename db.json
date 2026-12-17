@@ -5,189 +5,128 @@
       "name": "Jabalí salvaje",
       "hp": 0,
       "maxhp": 100,
-      "avatar": "/Imagenes/Jabali.gif"
+      "avatar": "/Imagenes/Jabali.gif",
+      "scale": 1
     },
     {
       "id": 2,
       "name": "Ladrón",
-      "hp": 135,
+      "hp": 0,
       "maxhp": 150,
-      "avatar": "/Imagenes/ladron.gif"
+      "avatar": "/Imagenes/ladron.gif",
+      "scale": 1
     },
     {
       "id": 3,
       "name": "Jefe bandido",
-      "hp": 225,
+      "hp": 0,
       "maxhp": 225,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/jefe-bandido.gif",
+      "scale": 1
     },
     {
       "id": 4,
       "name": "Caballero desterrado",
-      "hp": 338,
+      "hp": 0,
       "maxhp": 338,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/caballero.gif",
+      "scale": 1
     },
     {
       "id": 5,
       "name": "Orco guerrero",
-      "hp": 506,
+      "hp": 0,
       "maxhp": 506,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/orco-warrior.gif",
+      "scale": 1
     },
     {
       "id": 6,
       "name": "Orco berserker",
-      "hp": 759,
+      "hp": 0,
       "maxhp": 759,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/orco-berserker.gif",
+      "scale": 1
     },
     {
       "id": 7,
       "name": "Orco jinete de huargo",
-      "hp": 1139,
+      "hp": 0,
       "maxhp": 1139,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/orco-lobo.gif",
+      "scale": 1
     },
     {
       "id": 8,
       "name": "Ogro salvaje",
-      "hp": 1709,
+      "hp": 0,
       "maxhp": 1709,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/ogro.gif",
+      "scale": 1
     },
     {
       "id": 9,
       "name": "Troll de cueva",
-      "hp": 2563,
+      "hp": 0,
       "maxhp": 2563,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/troll.gif",
+      "scale": 1
     },
     {
       "id": 10,
       "name": "Araña gigante",
-      "hp": 3844,
+      "hp": 0,
       "maxhp": 3844,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/spider.gif",
+      "scale": 1
     },
     {
       "id": 11,
       "name": "Cocatriz",
-      "hp": 5767,
+      "hp": 0,
       "maxhp": 5767,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/cocatriz.gif",
+      "scale": 1.5
     },
     {
       "id": 12,
       "name": "Gólem de piedra",
-      "hp": 8650,
+      "hp": 0,
       "maxhp": 8650,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/golem.gif",
+      "scale": 1
     },
     {
       "id": 13,
       "name": "Minotauro ancestral",
-      "hp": 12975,
+      "hp": 0,
       "maxhp": 12975,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/minotauro.gif",
+      "scale": 1
     },
     {
       "id": 14,
       "name": "Gigante de escarcha",
-      "hp": 19462,
+      "hp": 0,
       "maxhp": 19462,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/gigante.gif",
+      "scale": 1
     },
     {
       "id": 15,
       "name": "Demonio del abismo",
-      "hp": 29193,
+      "hp": 0,
       "maxhp": 29193,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/demonio.gif",
+      "scale": 1.6
     },
     {
       "id": 16,
       "name": "Hidra de siete cabezas",
-      "hp": 43789,
+      "hp": 0,
       "maxhp": 43789,
-      "avatar": "image.png"
-    },
-    {
-      "id": 17,
-      "name": "Dragón rojo",
-      "hp": 65684,
-      "maxhp": 65684,
-      "avatar": "image.png"
-    },
-    {
-      "id": 18,
-      "name": "Dragón rojo revivido",
-      "hp": 98526,
-      "maxhp": 98526,
-      "avatar": "image.png"
-    },
-    {
-      "id": 19,
-      "name": "Señor demoníaco nigromante",
-      "hp": 147789,
-      "maxhp": 147789,
-      "avatar": "image.png"
-    },
-    {
-      "id": 20,
-      "name": "Coloso de cadáveres",
-      "hp": 221684,
-      "maxhp": 221684,
-      "avatar": "image.png"
-    },
-    {
-      "id": 21,
-      "name": "Rey de los dioses caídos",
-      "hp": 332526,
-      "maxhp": 332526,
-      "avatar": "image.png"
-    },
-    {
-      "id": 22,
-      "name": "Ángel del vacío",
-      "hp": 498789,
-      "maxhp": 498789,
-      "avatar": "image.png"
-    },
-    {
-      "id": 23,
-      "name": "Heraldo del fin",
-      "hp": 748183,
-      "maxhp": 748183,
-      "avatar": "image.png"
-    },
-    {
-      "id": 24,
-      "name": "Devorador de estrellas",
-      "hp": 1122274,
-      "maxhp": 1122274,
-      "avatar": "image.png"
-    },
-    {
-      "id": 25,
-      "name": "Titán comemundos",
-      "hp": 1683411,
-      "maxhp": 1683411,
-      "avatar": "image.png"
-    },
-    {
-      "id": 26,
-      "name": "Dios primigenio",
-      "hp": 2525117,
-      "maxhp": 2525117,
-      "avatar": "image.png"
-    },
-    {
-      "id": 27,
-      "name": "Devorador de galaxias",
-      "hp": 3787675,
-      "maxhp": 3787675,
-      "avatar": "image.png"
+      "avatar": "/Imagenes/hidra.gif",
+      "scale": 1
     }
   ],
   "players": [
@@ -196,7 +135,7 @@
       "name": "ruben",
       "level": 1,
       "color": "#3498db",
-      "score": 86,
+      "score": 223,
       "avatar": "warrior"
     },
     {
@@ -211,8 +150,8 @@
       "name": "asd",
       "level": 1,
       "color": "#3498db",
-      "score": 156,
-      "avatar": "warrior"
+      "score": 242,
+      "avatar": "mage"
     },
     {
       "id": "55f94ba3-df9b-400b-8fcd-6f2b26979cf7",
@@ -248,8 +187,8 @@
       "name": "qwe",
       "level": 1,
       "color": "#3498db",
-      "score": 31,
-      "avatar": "mage"
+      "score": 41,
+      "avatar": "archer"
     },
     {
       "id": "8f47aeeb-63d4-4bde-86f7-89069d4e752a",

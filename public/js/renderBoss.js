@@ -4,6 +4,8 @@ function renderBoss(boss) {
   const avatar = document.getElementById("boss-avatar");
   avatar.src = boss.avatar;
 
+  avatar.style.transform = `scale(${boss.scale ?? 1})`;
+
   document.getElementById("boss-hp").textContent =
     `${boss.hp} / ${boss.maxhp} HP`;
 
