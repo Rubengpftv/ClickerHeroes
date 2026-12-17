@@ -16,6 +16,7 @@ const state = {
   db,
   connectedPlayers,
   currentBoss,
+  bossParticipants: new Set(),
 };
 //Evento de conexion
 

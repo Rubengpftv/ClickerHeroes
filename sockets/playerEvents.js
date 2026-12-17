@@ -8,6 +8,39 @@ const broadcastPlayers = require("./playerBroadcaster");
 const { damageBoss } = require("../services/bossService");
 const { saveDatabase } = require("../services/databaseService");
 
+const LEVEL_DAMAGE_BONUS = 0.1;
+
+function prepareBoss(boss, playerCount) {
+  const baseMaxHp = boss.baseMaxHp ?? boss.maxhp;
+
+  boss.baseMaxHp = baseMaxHp;
+  boss.maxhp = baseMaxHp * Math.max(1, playerCount);
+  boss.hp = boss.maxhp;
+}
+
+function newBoss(io, state) {
+  const nextBoss = state.db.bosses.find(
+    (boss) => boss.id === state.currentBoss.id + 1,
+  );
+
+  if (!nextBoss) {
+    console.log("¡Todos los jefes han sido derrotados!");
+    return;
+  }
+
+  state.currentBoss = nextBoss;
+
+  // Calcular vida según jugadores conectados en este instante.
+  prepareBoss(nextBoss, state.connectedPlayers.length);
+
+  // Limpiar participantes del jefe anterior.
+  state.bossParticipants.clear();
+
+  saveDatabase(state.db);
+
+  io.emit("newBoss", state.currentBoss);
+}
+
 function registerPlayerEvents(io, socket, state) {
   const { db, connectedPlayers } = state;
   console.log("Jugador conectado:", socket.id);
@@ -65,6 +98,12 @@ function registerPlayerEvents(io, socket, state) {
       avatar: player.avatar,
       slot,
     });
+    // Inicializar el primer jefe cuando entra el primer jugador.
+    if (state.currentBoss.hp <= 0) {
+      prepareBoss(state.currentBoss, connectedPlayers.length);
+      saveDatabase(db);
+    }
+
     broadcastPlayers(io, db.players, connectedPlayers);
     socket.emit("registrationSuccess");
     console.log("Jugador registrado:", player.name, socket.id);
@@ -100,34 +139,46 @@ function registerPlayerEvents(io, socket, state) {
       return;
     }
 
-    const result = damageBoss(state.currentBoss);
+    // Registrar que este jugador ha participado en el combate.
+    state.bossParticipants.add(player.id);
 
-    saveDatabase(db);
+    // Daño según nivel: cada nivel aumenta un 10 % el daño.
+    const damage = player.damage ?? 1;
 
-    console.log(`${player.name}: ${player.score} puntos`);
+    const result = damageBoss(state.currentBoss, damage);
 
-    broadcastPlayers(io, db.players, connectedPlayers);
+    console.log(`${player.name}: ${player.score} puntos | ${damage} daño`);
 
     io.emit("bossUpdate", state.currentBoss);
 
     if (result.defeated) {
       io.emit("bossDefeated", state.currentBoss);
 
-      const nextBoss = db.bosses.find(
-        (boss) => boss.id === state.currentBoss.id + 1,
+      // Obtener los jugadores que siguen conectados en este instante.
+      const connectedIds = new Set(
+        connectedPlayers.map((connected) => connected.id),
       );
 
-      if (!nextBoss) {
-        console.log("¡Todos los jefes han sido derrotados!");
-        return;
+      // Subir nivel solamente a los participantes que siguen conectados.
+      for (const playerId of state.bossParticipants) {
+        if (!connectedIds.has(playerId)) continue;
+
+        const participant = db.players.find((player) => player.id === playerId);
+
+        if (participant) {
+          participant.level = (participant.level ?? 1) + 1;
+
+          // Aumentar el daño un 10 %.
+          participant.damage = (participant.damage ?? 1) * 1.1;
+        }
       }
 
-      state.currentBoss = nextBoss;
-
-      io.emit("newBoss", state.currentBoss);
-
-      saveDatabase(db);
+      // Crear el siguiente jefe y calcular su vida.
+      newBoss(io, state);
     }
+
+    saveDatabase(db);
+    broadcastPlayers(io, db.players, connectedPlayers);
   });
 
   socket.emit("bossUpdate", state.currentBoss);

@@ -27,6 +27,8 @@ function getOrCreatePlayer(players, name, avatar) {
       level: 1,
       color: "#3498db",
       score: 0,
+      level: 1,
+      damage: 1,
     };
 
     players.push(player);
@@ -41,6 +43,16 @@ function getOrCreatePlayer(players, name, avatar) {
 
   if (player.score === undefined) {
     player.score = 0;
+    changed = true;
+  }
+
+  if (player.level === undefined) {
+    player.level = 1;
+    changed = true;
+  }
+
+  if (player.damage === undefined) {
+    player.damage = 1;
     changed = true;
   }
 

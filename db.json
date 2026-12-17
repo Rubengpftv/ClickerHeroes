@@ -3,10 +3,11 @@
     {
       "id": 1,
       "name": "Jabalí salvaje",
-      "hp": 0,
+      "hp": 84.27,
       "maxhp": 100,
       "avatar": "/Imagenes/Jabali.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 100
     },
     {
       "id": 2,
@@ -14,23 +15,26 @@
       "hp": 0,
       "maxhp": 150,
       "avatar": "/Imagenes/ladron.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 150
     },
     {
       "id": 3,
       "name": "Jefe bandido",
-      "hp": 0,
+      "hp": 199.58999999999983,
       "maxhp": 225,
       "avatar": "/Imagenes/jefe-bandido.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 225
     },
     {
       "id": 4,
       "name": "Caballero desterrado",
-      "hp": 0,
-      "maxhp": 338,
+      "hp": 676,
+      "maxhp": 676,
       "avatar": "/Imagenes/caballero.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 338
     },
     {
       "id": 5,
@@ -148,10 +152,11 @@
     {
       "id": "edbb7923-571d-40ae-bf3b-e88bd1fb0688",
       "name": "asd",
-      "level": 1,
+      "level": 8,
       "color": "#3498db",
-      "score": 242,
-      "avatar": "mage"
+      "score": 713,
+      "avatar": "mage",
+      "damage": 1.2100000000000002
     },
     {
       "id": "55f94ba3-df9b-400b-8fcd-6f2b26979cf7",
@@ -185,10 +190,11 @@
     {
       "id": "1adbad16-d048-4177-83b0-8ed34c2af871",
       "name": "qwe",
-      "level": 1,
+      "level": 2,
       "color": "#3498db",
-      "score": 41,
-      "avatar": "archer"
+      "score": 254,
+      "avatar": "mage",
+      "damage": 1
     },
     {
       "id": "8f47aeeb-63d4-4bde-86f7-89069d4e752a",
@@ -253,6 +259,23 @@
       "color": "#3498db",
       "score": 0,
       "avatar": "druid"
+    },
+    {
+      "id": "02690199-4cbf-45d5-9240-72cbfa6a4f69",
+      "name": "wsa",
+      "level": 1,
+      "color": "#3498db",
+      "score": 0,
+      "avatar": "mage"
+    },
+    {
+      "id": "4d70fc01-e224-4e5c-a077-a147b56b858b",
+      "name": "ghjh",
+      "level": 2,
+      "color": "#3498db",
+      "score": 40,
+      "avatar": "archer",
+      "damage": 1
     }
   ]
 }

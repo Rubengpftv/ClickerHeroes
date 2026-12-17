@@ -3,8 +3,7 @@ function damageBoss(boss, damage = 1) {
     return { boss, defeated: true };
   }
 
-  boss.hp = Math.max(0, boss.hp - damage);
-
+  boss.hp = Math.max(0, Number((boss.hp - damage).toFixed(2)));
   return {
     boss,
     defeated: boss.hp === 0,
