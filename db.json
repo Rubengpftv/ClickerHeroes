@@ -149,46 +149,46 @@
     {
       "id": "29b66ecc-705a-4d7a-8a01-f4557bee1cc6",
       "name": "Ruben",
-      "level": 5,
+      "level": 1,
       "color": "#3498db",
-      "score": 1116,
-      "damage": 1.4641000000000006,
+      "score": 0,
+      "damage": 1,
       "avatar": "mage"
     },
     {
       "id": "cc9c1caa-f054-46be-ad80-ead8d35e8d95",
       "name": "ak",
-      "level": 4,
+      "level": 1,
       "color": "#3498db",
-      "score": 326,
-      "damage": 1.3310000000000004,
+      "score": 0,
+      "damage": 1,
       "avatar": "mage"
     },
     {
       "id": "0516e7c0-40d7-4408-bcdc-04ed9ff62a0a",
       "name": "asd",
-      "level": 19,
+      "level": 1,
       "color": "#3498db",
-      "score": 4498,
-      "damage": 5.559917313492239,
-      "avatar": "warrior"
+      "score": 0,
+      "damage": 1,
+      "avatar": "mage"
     },
     {
       "id": "e8788236-3151-40d9-8095-d3238b82d2ea",
       "name": "qwe",
       "level": 1,
       "color": "#3498db",
-      "score": 1048,
+      "score": 0,
       "damage": 1,
       "avatar": "mage"
     },
     {
       "id": "9de50238-b6c5-4682-a549-42b5a3198882",
       "name": "ytr",
-      "level": 2,
+      "level": 1,
       "color": "#3498db",
-      "score": 116,
-      "damage": 1.1,
+      "score": 0,
+      "damage": 1,
       "avatar": "archer"
     },
     {
@@ -196,7 +196,7 @@
       "name": "asdf",
       "level": 1,
       "color": "#3498db",
-      "score": 2,
+      "score": 0,
       "damage": 1,
       "avatar": "mage"
     },
@@ -205,7 +205,7 @@
       "name": "dsa",
       "level": 1,
       "color": "#3498db",
-      "score": 12,
+      "score": 0,
       "damage": 1,
       "avatar": "mage"
     },
@@ -214,7 +214,7 @@
       "name": "rty",
       "level": 1,
       "color": "#3498db",
-      "score": 22,
+      "score": 0,
       "damage": 1,
       "avatar": "mage"
     },
@@ -223,7 +223,7 @@
       "name": "a",
       "level": 1,
       "color": "#3498db",
-      "score": 7,
+      "score": 0,
       "damage": 1,
       "avatar": "mage"
     },
@@ -232,7 +232,7 @@
       "name": "Zx",
       "level": 1,
       "color": "#3498db",
-      "score": 15,
+      "score": 0,
       "damage": 1,
       "avatar": "mage"
     },
@@ -241,7 +241,7 @@
       "name": "zxc",
       "level": 1,
       "color": "#3498db",
-      "score": 9,
+      "score": 0,
       "damage": 1,
       "avatar": "mage"
     }

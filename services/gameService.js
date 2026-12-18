@@ -1,16 +1,12 @@
-
 import { saveDatabase } from "./databaseService.js";
-import {
-  scheduleBossAttack,
-  cancelBossAttack,
-} from "./bossAttackService.js";
+import { scheduleBossAttack, cancelBossAttack } from "./bossAttackService.js";
+import broadcastPlayers from "../sockets/playerBroadcaster.js";
 
 /* =========================================================
    GAME SERVICE
    Gestiona el ciclo de vida de la partida:
    preparación de bosses, progresión y reinicios.
    ========================================================= */
-
 
 /* =========================================================
    PREPARE BOSS
@@ -24,7 +20,6 @@ function prepareBoss(boss, playerCount) {
   boss.maxhp = baseMaxHp * Math.max(1, playerCount);
   boss.hp = boss.maxhp;
 }
-
 
 /* =========================================================
    RESET GAME
@@ -48,6 +43,16 @@ function resetGame(io, state) {
   state.resetVotes.clear();
   state.isGameCompleted = false;
 
+  // Restablecer la progresión de todos los jugadores.
+  for (const player of state.db.players) {
+    player.score = 0;
+    player.level = 1;
+    player.damage = 1;
+  }
+
+  // Actualizar el ranking de jugadores.
+  broadcastPlayers(io, state.db.players, state.connectedPlayers);
+
   // Persistir los cambios.
   saveDatabase(state.db);
 
@@ -58,29 +63,23 @@ function resetGame(io, state) {
   scheduleBossAttack(io, state);
 }
 
-
 /* =========================================================
    CHECK RESET VOTES
    Comprueba si todos los jugadores conectados han votado.
    ========================================================= */
 
 function checkResetVotes(io, state) {
-  const connectedIds = state.connectedPlayers.map(
-    (player) => player.id,
-  );
+  const connectedIds = state.connectedPlayers.map((player) => player.id);
 
   // No reiniciar si no hay jugadores conectados.
   if (connectedIds.length === 0) return;
 
-  const allVoted = connectedIds.every(
-    (id) => state.resetVotes.has(id),
-  );
+  const allVoted = connectedIds.every((id) => state.resetVotes.has(id));
 
   if (allVoted) {
     resetGame(io, state);
   }
 }
-
 
 /* =========================================================
    NEW BOSS
@@ -126,15 +125,9 @@ function newBoss(io, state) {
   scheduleBossAttack(io, state);
 }
 
-
 /* =========================================================
    EXPORTS
    Funciones disponibles para los demás módulos.
    ========================================================= */
 
-export {
-  prepareBoss,
-  resetGame,
-  checkResetVotes,
-  newBoss,
-};
+export { prepareBoss, resetGame, checkResetVotes, newBoss };
