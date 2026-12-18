@@ -3,7 +3,7 @@
     {
       "id": 1,
       "name": "Jabalí salvaje",
-      "hp": 0,
+      "hp": 100,
       "maxhp": 100,
       "avatar": "/Imagenes/Jabali.gif",
       "scale": 1,
@@ -12,7 +12,7 @@
     {
       "id": 2,
       "name": "Ladrón",
-      "hp": 131,
+      "hp": 150,
       "maxhp": 150,
       "avatar": "/Imagenes/ladron.gif",
       "scale": 1,
@@ -224,6 +224,15 @@
       "level": 1,
       "color": "#3498db",
       "score": 7,
+      "damage": 1,
+      "avatar": "mage"
+    },
+    {
+      "id": "6a1f6b50-4110-43f6-b825-efce3cb81898",
+      "name": "Zx",
+      "level": 1,
+      "color": "#3498db",
+      "score": 15,
       "damage": 1,
       "avatar": "mage"
     }

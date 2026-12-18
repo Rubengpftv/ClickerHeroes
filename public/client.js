@@ -1,68 +1,78 @@
-import renderBoss from "./js/renderBoss.js";
+/*
+   IMPORTS
+*/
+
 import setupPlayerRegister from "./js/playerRegister.js";
-import renderPlayers from "./js/renderPlayers.js";
-import renderPlayerList from "./js/renderPlayerList.js";
+
 import setupMusicEvents from "./js/musicEvents.js";
 import setupTreasureEvents from "./js/treasureEvents.js";
 import setupResetEvents from "./js/resetEvents.js";
 import setupBossEvents from "./js/bossEvents.js";
 import setupCombatEvents from "./js/combatEvents.js";
+import setupPlayerEvents from "./js/playerEvents.js";
+import setupUIEvents from "./js/uiEvents.js";
+
+/*
+   SOCKET CONNECTION
+   Inicialización de la conexión con el servidor Socket.IO.
+ */
 
 const socket = io();
 
-const startBackgroundMusic = setupMusicEvents();
+/*
+   CLIENT STATE
+   Variables que representan el estado general del cliente.
+ */
 
+// Indica si el jugador ha completado correctamente el registro.
 let isRegistered = false;
 
-let lastPlayers = [];
-let dangerousSlots = [];
+/* 
+   MUSIC INITIALIZATION
+   Configuración de la música de fondo.
+*/
 
+// Inicializar los controles de música y obtener su función de inicio.
+const startBackgroundMusic = setupMusicEvents();
+
+/* 
+   EVENT INITIALIZATION
+   Registro de los módulos encargados de gestionar los eventos.
+*/
+
+// Eventos relacionados con el sistema de reinicio.
 setupResetEvents(socket, () => isRegistered);
+
+// Eventos relacionados con la aparición y recogida de cofres.
 setupTreasureEvents(socket, () => isRegistered);
+
+// Eventos relacionados con los bosses.
 setupBossEvents(socket);
+
+// Eventos relacionados con el combate.
 setupCombatEvents(socket, () => isRegistered);
 
+// Eventos relacionados con los jugadores y el ranking.
+setupPlayerEvents(socket);
+
+// Eventos generales de la interfaz.
+setupUIEvents();
+
+/*
+   PLAYER REGISTRATION
+   Inicialización del sistema de registro de jugadores.
+*/
+
+// Cuando el registro termina correctamente, actualizar el estado
+// del cliente e iniciar la música de fondo.
 setupPlayerRegister(socket, () => {
   isRegistered = true;
   startBackgroundMusic();
 });
 
+/*
+   CLIENT STARTUP
+   Confirmación de la inicialización del cliente.
+*/
+
 console.log("Cliente conectado a Socket.IO");
-
-socket.on("playersUpdate", (players) => {
-  lastPlayers = players;
-  console.log("Jugadores recibidos:", players);
-
-  renderPlayers(players, socket, dangerousSlots);
-  renderPlayerList(players);
-});
-
-socket.on("connect", () => {
-  console.log("Socket conectado:", socket.id);
-});
-
-const playersToggle = document.getElementById("players-toggle");
-const playersPanel = document.getElementById("players-panel");
-
-playersToggle.addEventListener("click", () => {
-  const isHidden = playersPanel.hidden;
-
-  playersPanel.hidden = !isHidden;
-
-  playersToggle.setAttribute("aria-expanded", String(isHidden));
-  playersToggle.textContent = isHidden
-    ? "☰ Jugadores"
-    : "☰ Mostrar jugadores";
-});
-
-socket.on("bossAttackWarning", (slots) => {
-  dangerousSlots = slots;
-
-  renderPlayers(lastPlayers, socket, dangerousSlots);
-});
-
-socket.on("bossAttackEnd", () => {
-  dangerousSlots = [];
-
-  renderPlayers(lastPlayers, socket, dangerousSlots);
-});
