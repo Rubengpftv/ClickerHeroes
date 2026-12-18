@@ -1,36 +1,66 @@
+/* =========================================================
+   IMPORTS
+   Importación de dependencias y módulos del servidor.
+   ========================================================= */
+
 import express from "express";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { scheduleTreasure, clearTreasure } from "./services/treasureService.js";
 
-import { loadDatabase, saveDatabase } from "./services/databaseService.js";
-
+import { loadDatabase } from "./services/databaseService.js";
 import registerPlayerEvents from "./sockets/playerEvents.js";
+import setupServerLifecycle from "./utils/serverLifecycle.js";
+
+/* =========================================================
+   PATH CONFIGURATION
+   Obtener la ruta absoluta del directorio del proyecto.
+   ========================================================= */
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
+
+/* =========================================================
+   SERVER INITIALIZATION
+   Crear e inicializar Express, HTTP y Socket.IO.
+   ========================================================= */
 
 const app = express();
 const server = createServer(app);
 const io = new Server(server);
+
+/* =========================================================
+   DATABASE INITIALIZATION
+   Cargar los datos persistentes del juego.
+   ========================================================= */
+
 const db = loadDatabase();
+
+/* =========================================================
+   GAME STATE
+   Estado compartido entre los diferentes módulos del servidor.
+   ========================================================= */
 
 let currentBoss = db.bosses[0];
 let connectedPlayers = [];
+
 const state = {
   db,
   connectedPlayers,
   currentBoss,
+
+  // Jugadores que participan en el combate contra el boss.
   bossParticipants: new Set(),
 
-  // Estado del ataque del jefe.
+  // Estado de los ataques automáticos del boss.
   bossAttackTimer: null,
   bossAttackResolveTimer: null,
   dangerousSlots: new Set(),
 
-  //estado de los votos
+  // Estado de las votaciones para reiniciar la partida.
   resetVotes: new Set(),
-  //esta el juego completado?
+
+  // Indica si se ha derrotado al último boss.
   isGameCompleted: false,
 
   // Estado del cofre del tesoro.
@@ -38,45 +68,38 @@ const state = {
   treasureActive: false,
 };
 
-// Guardado automático cada 30 segundos.
-const saveInterval = setInterval(() => {
-  saveDatabase(db);
-  console.log("Base de datos guardada automáticamente.");
-}, 30_000);
+/* =========================================================
+   SERVER LIFECYCLE
+   Inicializar el guardado automático y el apagado seguro.
+   ========================================================= */
 
-let isShuttingDown = false;
-//Guardado automatico al cierre del servidor con Ctrl + c
-function shutdown(signal) {
-  if (isShuttingDown) return;
+setupServerLifecycle(io, db);
 
-  isShuttingDown = true;
-
-  console.log(`\n${signal}: guardando datos antes de apagar...`);
-
-  clearInterval(saveInterval);
-
-  saveDatabase(db);
-
-  console.log("Datos guardados correctamente.");
-
-  io.close(() => {
-    process.exit(0);
-  });
-}
-
-process.on("SIGINT", () => shutdown("SIGINT"));
-process.on("SIGTERM", () => shutdown("SIGTERM"));
-//Evento de conexion
+/* =========================================================
+   SOCKET CONNECTION
+   Registrar los eventos cuando se conecta un cliente.
+   ========================================================= */
 
 io.on("connection", (socket) => {
   registerPlayerEvents(io, socket, state);
 });
 
-//Ruta para los archivos estaticos con middleware adjunto.
+/* =========================================================
+   STATIC FILES
+   Servir los archivos públicos del frontend y recursos compartidos.
+   ========================================================= */
+
+// Recursos compartidos entre cliente y servidor.
 app.use("/shared", express.static(join(__dirname, "shared")));
+
+// Archivos estáticos del frontend.
 app.use(express.static(join(__dirname, "public")));
 
-//poner el server a escuchar en el puerto 3000 y mensaje de bienvenida
+/* =========================================================
+   SERVER LISTEN
+   Iniciar el servidor en el puerto 3000.
+   ========================================================= */
+
 server.listen(3000, () => {
   console.log("Servidor escuchando en http://localhost:3000");
 });

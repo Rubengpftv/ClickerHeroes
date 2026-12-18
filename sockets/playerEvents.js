@@ -1,18 +1,19 @@
 import {
   isPlayerConnected,
   getOrCreatePlayer,
-  incrementPlayerScore,
 } from "../services/playerService.js";
 
 import broadcastPlayers from "./playerBroadcaster.js";
-import { damageBoss } from "../services/bossService.js";
 import { saveDatabase } from "../services/databaseService.js";
 import getSlotCount from "../shared/slotService.js";
 import {
   scheduleTreasure,
-  claimTreasure,
   clearTreasure,
 } from "../services/treasureService.js";
+import registerTreasureEvents from "./treasureEvents.js";
+import registerMovementEvents from "./movementEvents.js";
+import registerResetEvents from "./resetEvents.js";
+import registerCombatEvents from "./combatEvents.js";
 
 const LEVEL_DAMAGE_BONUS = 0.1;
 const ATTACK_MIN_INTERVAL = 10_000;
@@ -182,7 +183,30 @@ function launchBossAttack(io, state) {
 
 function registerPlayerEvents(io, socket, state) {
   const { db, connectedPlayers } = state;
+
+  /* -------------------------------------------------------
+   COMBAT EVENTS
+   Inicializar los eventos de combate del jugador.
+   ------------------------------------------------------- */
+
+  registerCombatEvents(io, socket, state, newBoss);
+  /* -------------------------------------------------------
+   MOVEMENT EVENTS
+   Inicializar los eventos de movimiento del jugador.
+   ------------------------------------------------------- */
+
+  registerMovementEvents(io, socket, state);
+
+  // Inicializar los eventos de recogida del cofre.
+  registerTreasureEvents(io, socket, state);
   console.log("Jugador conectado:", socket.id);
+
+  /* -------------------------------------------------------
+   RESET EVENTS
+   Inicializar el sistema de votación para reiniciar.
+   ------------------------------------------------------- */
+
+  registerResetEvents(io, socket, state, checkResetVotes);
 
   //Evento nombre
   socket.on("registerPlayer", (playerData) => {
@@ -253,152 +277,6 @@ function registerPlayerEvents(io, socket, state) {
 
     console.log("Jugador registrado:", player.name, socket.id);
     console.log("Conectados:", connectedPlayers.length);
-  });
-
-  // Evento para solicitar el reinicio de la partida.
-  socket.on("requestReset", () => {
-    const playerId = socket.data.playerId;
-
-    // Solo pueden votar jugadores registrados.
-    if (!playerId) return;
-
-    // Evitar solicitudes duplicadas.
-    state.resetVotes.add(playerId);
-
-    const totalPlayers = connectedPlayers.length;
-    const votes = state.resetVotes.size;
-
-    console.log(`Votos para reiniciar: ${votes}/${totalPlayers}`);
-
-    // Informar a todos del progreso de la votación.
-    io.emit("resetVoteUpdate", {
-      votes,
-      totalPlayers,
-    });
-
-    checkResetVotes(io, state);
-  });
-
-  // Evento para recoger el cofre del tesoro.
-  socket.on("claimTreasure", () => {
-    const playerId = socket.data.playerId;
-
-    // Comprobar que el jugador está registrado y conectado.
-    const connectedPlayer = connectedPlayers.find(
-      (player) => player.id === playerId && player.socketId === socket.id,
-    );
-
-    if (!connectedPlayer) return;
-
-    // Intentar reclamar la recompensa.
-    const player = claimTreasure(state, playerId);
-
-    // Si otro jugador ya lo ha recogido, no hacer nada.
-    if (!player) return;
-
-    console.log(`${player.name} ha recogido el cofre: +500 puntos`);
-
-    // Comunicar a todos quién ha conseguido la recompensa.
-    io.emit("treasureClaimed", {
-      playerName: player.name,
-      reward: 500,
-    });
-
-    // Actualizar el ranking de todos los clientes.
-    broadcastPlayers(io, db.players, connectedPlayers);
-
-    // Guardar la nueva puntuación.
-    saveDatabase(db);
-
-    // Programar la siguiente aparición.
-    scheduleTreasure(io, state);
-  });
-
-  // Evento para cambiar de slot
-  socket.on("movePlayer", (targetSlot) => {
-    const player = connectedPlayers.find(
-      (player) => player.id === socket.data.playerId,
-    );
-
-    if (!player) return;
-
-    // Comprobar que el slot de destino está libre
-    const occupied = connectedPlayers.some(
-      (connected) => connected.slot === targetSlot,
-    );
-
-    if (occupied) return;
-
-    player.slot = targetSlot;
-
-    broadcastPlayers(io, db.players, connectedPlayers);
-  });
-
-  //evento de click
-  socket.on("playerClick", () => {
-    if (state.isGameCompleted) return;
-
-    const connectedPlayer = connectedPlayers.find(
-      (player) => player.socketId === socket.id,
-    );
-
-    if (!connectedPlayer) return;
-
-    // Comprobar si el jugador está en cooldown.
-    const remainingCooldown = (connectedPlayer.cooldownUntil ?? 0) - Date.now();
-
-    if (remainingCooldown > 0) {
-      socket.emit("clickBlocked", remainingCooldown);
-      return;
-    }
-
-    const player = incrementPlayerScore(db.players, socket.data.playerId);
-
-    if (!player) {
-      console.log("Click rechazado:", socket.id);
-      return;
-    }
-
-    // Registrar que este jugador ha participado en el combate.
-    state.bossParticipants.add(player.id);
-
-    // Daño según nivel: cada nivel aumenta un 10 % el daño.
-    const damage = player.damage ?? 1;
-
-    const result = damageBoss(state.currentBoss, damage);
-
-    console.log(`${player.name}: ${player.score} puntos | ${damage} daño`);
-
-    io.emit("bossUpdate", state.currentBoss);
-
-    if (result.defeated) {
-      io.emit("bossDefeated", state.currentBoss);
-
-      // Obtener los jugadores que siguen conectados en este instante.
-      const connectedIds = new Set(
-        connectedPlayers.map((connected) => connected.id),
-      );
-
-      // Subir nivel solamente a los participantes que siguen conectados.
-      for (const playerId of state.bossParticipants) {
-        if (!connectedIds.has(playerId)) continue;
-
-        const participant = db.players.find((player) => player.id === playerId);
-
-        if (participant) {
-          participant.level = (participant.level ?? 1) + 1;
-
-          // Aumentar el daño un 10 %.
-          participant.damage = (participant.damage ?? 1) * 1.1;
-        }
-      }
-
-      // Crear el siguiente jefe y calcular su vida.
-      newBoss(io, state);
-      saveDatabase(db);
-    }
-
-    broadcastPlayers(io, db.players, connectedPlayers);
   });
 
   socket.emit("bossUpdate", state.currentBoss);

@@ -3,7 +3,7 @@
     {
       "id": 1,
       "name": "Jabalí salvaje",
-      "hp": 100,
+      "hp": 0,
       "maxhp": 100,
       "avatar": "/Imagenes/Jabali.gif",
       "scale": 1,
@@ -12,7 +12,7 @@
     {
       "id": 2,
       "name": "Ladrón",
-      "hp": 150,
+      "hp": 3.12,
       "maxhp": 150,
       "avatar": "/Imagenes/ladron.gif",
       "scale": 1,
@@ -167,10 +167,10 @@
     {
       "id": "0516e7c0-40d7-4408-bcdc-04ed9ff62a0a",
       "name": "asd",
-      "level": 15,
+      "level": 17,
       "color": "#3498db",
-      "score": 3338,
-      "damage": 3.797498335832415,
+      "score": 3433,
+      "damage": 4.594972986357222,
       "avatar": "mage"
     },
     {
@@ -178,7 +178,7 @@
       "name": "qwe",
       "level": 1,
       "color": "#3498db",
-      "score": 6,
+      "score": 1048,
       "damage": 1,
       "avatar": "mage"
     },
@@ -233,6 +233,15 @@
       "level": 1,
       "color": "#3498db",
       "score": 15,
+      "damage": 1,
+      "avatar": "mage"
+    },
+    {
+      "id": "d3c9a72d-11bd-494b-a404-31c6d8760927",
+      "name": "zxc",
+      "level": 1,
+      "color": "#3498db",
+      "score": 9,
       "damage": 1,
       "avatar": "mage"
     }
