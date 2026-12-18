@@ -5,6 +5,8 @@ import renderPlayerList from "./js/renderPlayerList.js";
 import setupMusicEvents from "./js/musicEvents.js";
 import setupTreasureEvents from "./js/treasureEvents.js";
 import setupResetEvents from "./js/resetEvents.js";
+import setupBossEvents from "./js/bossEvents.js";
+import setupCombatEvents from "./js/combatEvents.js";
 
 const socket = io();
 
@@ -14,10 +16,11 @@ let isRegistered = false;
 
 let lastPlayers = [];
 let dangerousSlots = [];
-let clickCooldownUntil = 0;
 
 setupResetEvents(socket, () => isRegistered);
 setupTreasureEvents(socket, () => isRegistered);
+setupBossEvents(socket);
+setupCombatEvents(socket, () => isRegistered);
 
 setupPlayerRegister(socket, () => {
   isRegistered = true;
@@ -25,33 +28,6 @@ setupPlayerRegister(socket, () => {
 });
 
 console.log("Cliente conectado a Socket.IO");
-
-const bossContainer = document.getElementById("boss-container");
-
-bossContainer.addEventListener("click", () => {
-  if (!isRegistered) return;
-  if (Date.now() < clickCooldownUntil) return;
-
-  socket.emit("playerClick");
-});
-
-socket.on("playerClick", (playerId) => {
-  console.log("Otro jugador ha hecho click:", playerId);
-});
-
-socket.on("bossUpdate", (boss) => {
-  console.log("Boss recibido:", boss);
-  renderBoss(boss);
-});
-
-socket.on("bossDefeated", (boss) => {
-  console.log(`¡${boss.name} ha sido derrotado!`);
-});
-
-socket.on("newBoss", (boss) => {
-  console.log(`¡Ha aparecido un nuevo jefe: ${boss.name}!`);
-  renderBoss(boss);
-});
 
 socket.on("playersUpdate", (players) => {
   lastPlayers = players;
@@ -89,19 +65,4 @@ socket.on("bossAttackEnd", () => {
   dangerousSlots = [];
 
   renderPlayers(lastPlayers, socket, dangerousSlots);
-});
-
-socket.on("playerCooldown", (duration) => {
-  clickCooldownUntil = Date.now() + duration;
-
-  const cooldownMessage = document.getElementById("click-cooldown");
-
-  cooldownMessage.hidden = false;
-  cooldownMessage.textContent = "¡Aturdido! No puedes atacar.";
-
-  setTimeout(() => {
-    if (Date.now() >= clickCooldownUntil) {
-      cooldownMessage.hidden = true;
-    }
-  }, duration);
 });
