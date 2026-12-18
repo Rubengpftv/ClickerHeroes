@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const dbPath = join(__dirname, "../db.json");
+const dbPath = process.env.DB_PATH || join(__dirname, "../db.json");
 
 function loadDatabase() {
   return JSON.parse(fs.readFileSync(dbPath, "utf8"));

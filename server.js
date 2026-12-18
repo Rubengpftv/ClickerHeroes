@@ -100,6 +100,8 @@ app.use(express.static(join(__dirname, "public")));
    Iniciar el servidor en el puerto 3000.
    ========================================================= */
 
-server.listen(3000, () => {
-  console.log("Servidor escuchando en http://localhost:3000");
+const PORT = process.env.PORT || 3001;
+
+server.listen(PORT, () => {
+  console.log(`Servidor escuchando en el puerto ${PORT}`);
 });
