@@ -4,6 +4,7 @@ import renderPlayers from "./js/renderPlayers.js";
 import renderPlayerList from "./js/renderPlayerList.js";
 import setupMusicEvents from "./js/musicEvents.js";
 import setupTreasureEvents from "./js/treasureEvents.js";
+import setupResetEvents from "./js/resetEvents.js";
 
 const socket = io();
 
@@ -15,57 +16,12 @@ let lastPlayers = [];
 let dangerousSlots = [];
 let clickCooldownUntil = 0;
 
+setupResetEvents(socket, () => isRegistered);
 setupTreasureEvents(socket, () => isRegistered);
 
 setupPlayerRegister(socket, () => {
   isRegistered = true;
   startBackgroundMusic();
-});
-
-const resetButton = document.getElementById("reset-button");
-const victoryResetButton = document.getElementById("victory-reset-button");
-
-let hasVotedReset = false;
-
-function requestReset() {
-  if (!isRegistered || hasVotedReset) return;
-
-  hasVotedReset = true;
-
-  resetButton.disabled = true;
-  victoryResetButton.disabled = true;
-
-  socket.emit("requestReset");
-}
-
-resetButton.addEventListener("click", requestReset);
-victoryResetButton.addEventListener("click", requestReset);
-
-socket.on("resetVoteUpdate", ({ votes, totalPlayers }) => {
-  const text = `Reiniciar (${votes}/${totalPlayers})`;
-
-  resetButton.textContent = text;
-  victoryResetButton.textContent = text;
-});
-
-socket.on("gameReset", (boss) => {
-  console.log("Partida reiniciada.");
-
-  hasVotedReset = false;
-
-  resetButton.disabled = false;
-  victoryResetButton.disabled = false;
-
-  resetButton.textContent = "Reiniciar";
-  victoryResetButton.textContent = "Reiniciar";
-
-  document.getElementById("game-completed").hidden = true;
-
-  renderBoss(boss);
-});
-
-socket.on("gameCompleted", () => {
-  document.getElementById("game-completed").hidden = false;
 });
 
 console.log("Cliente conectado a Socket.IO");

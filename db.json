@@ -12,7 +12,7 @@
     {
       "id": 2,
       "name": "Ladrón",
-      "hp": 0,
+      "hp": 150,
       "maxhp": 150,
       "avatar": "/Imagenes/ladron.gif",
       "scale": 1,
@@ -21,7 +21,7 @@
     {
       "id": 3,
       "name": "Jefe bandido",
-      "hp": 0,
+      "hp": 225,
       "maxhp": 225,
       "avatar": "/Imagenes/jefe-bandido.gif",
       "scale": 1,
@@ -30,7 +30,7 @@
     {
       "id": 4,
       "name": "Caballero desterrado",
-      "hp": 0,
+      "hp": 338,
       "maxhp": 338,
       "avatar": "/Imagenes/caballero.gif",
       "scale": 1,
@@ -39,7 +39,7 @@
     {
       "id": 5,
       "name": "Orco guerrero",
-      "hp": 495.65,
+      "hp": 506,
       "maxhp": 506,
       "avatar": "/Imagenes/orco-warrior.gif",
       "scale": 1,
@@ -169,7 +169,7 @@
       "name": "asd",
       "level": 14,
       "color": "#3498db",
-      "score": 3297,
+      "score": 3304,
       "damage": 3.4522712143931042,
       "avatar": "mage"
     },
