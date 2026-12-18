@@ -39,7 +39,7 @@ function registerCombatEvents(io, socket, state, newBoss) {
     const remainingCooldown = (connectedPlayer.cooldownUntil ?? 0) - Date.now();
 
     if (remainingCooldown > 0) {
-      socket.emit("clickBlocked", remainingCooldown);
+      socket.emit("playerCooldown", remainingCooldown);
       return;
     }
 

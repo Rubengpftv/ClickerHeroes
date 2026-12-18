@@ -3,7 +3,7 @@
     {
       "id": 1,
       "name": "Jabalí salvaje",
-      "hp": 81.64,
+      "hp": 100,
       "maxhp": 100,
       "avatar": "/Imagenes/Jabali.gif",
       "scale": 1,
@@ -12,7 +12,7 @@
     {
       "id": 2,
       "name": "Ladrón",
-      "hp": 3.12,
+      "hp": 150,
       "maxhp": 150,
       "avatar": "/Imagenes/ladron.gif",
       "scale": 1,
@@ -167,11 +167,11 @@
     {
       "id": "0516e7c0-40d7-4408-bcdc-04ed9ff62a0a",
       "name": "asd",
-      "level": 17,
+      "level": 19,
       "color": "#3498db",
-      "score": 3437,
-      "damage": 4.594972986357222,
-      "avatar": "mage"
+      "score": 4498,
+      "damage": 5.559917313492239,
+      "avatar": "warrior"
     },
     {
       "id": "e8788236-3151-40d9-8095-d3238b82d2ea",

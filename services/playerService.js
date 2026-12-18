@@ -27,7 +27,6 @@ function getOrCreatePlayer(players, name, avatar) {
       level: 1,
       color: "#3498db",
       score: 0,
-      level: 1,
       damage: 1,
     };
 
