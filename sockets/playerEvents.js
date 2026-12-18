@@ -5,7 +5,6 @@ import {
 
 import broadcastPlayers from "./playerBroadcaster.js";
 import { saveDatabase } from "../services/databaseService.js";
-import getSlotCount from "../shared/slotService.js";
 import {
   scheduleTreasure,
   clearTreasure,
@@ -14,13 +13,10 @@ import registerTreasureEvents from "./treasureEvents.js";
 import registerMovementEvents from "./movementEvents.js";
 import registerResetEvents from "./resetEvents.js";
 import registerCombatEvents from "./combatEvents.js";
-
-const LEVEL_DAMAGE_BONUS = 0.1;
-const ATTACK_MIN_INTERVAL = 10_000;
-const ATTACK_MAX_INTERVAL = 20_000;
-const ATTACK_WARNING_DURATION = 2_000;
-const ATTACK_COOLDOWN = 3_000;
-const ATTACK_SLOT_PERCENTAGE = 0.3;
+import {
+  scheduleBossAttack,
+  cancelBossAttack,
+} from "../services/bossAttackService.js";
 
 function prepareBoss(boss, playerCount) {
   const baseMaxHp = boss.baseMaxHp ?? boss.maxhp;
@@ -93,92 +89,6 @@ function newBoss(io, state) {
 
   io.emit("newBoss", state.currentBoss);
   scheduleBossAttack(io, state);
-}
-
-function cancelBossAttack(io, state) {
-  clearTimeout(state.bossAttackTimer);
-  clearTimeout(state.bossAttackResolveTimer);
-
-  state.bossAttackTimer = null;
-  state.bossAttackResolveTimer = null;
-
-  state.dangerousSlots.clear();
-
-  io.emit("bossAttackEnd");
-}
-
-function scheduleBossAttack(io, state) {
-  // No programar otro ataque si ya hay uno pendiente.
-  if (state.bossAttackTimer) return;
-
-  if (state.currentBoss.hp <= 0 || !state.connectedPlayers.length) {
-    return;
-  }
-
-  const randomInterval =
-    Math.floor(
-      Math.random() * (ATTACK_MAX_INTERVAL - ATTACK_MIN_INTERVAL + 1),
-    ) + ATTACK_MIN_INTERVAL;
-
-  state.bossAttackTimer = setTimeout(() => {
-    state.bossAttackTimer = null;
-
-    if (state.currentBoss.hp <= 0 || !state.connectedPlayers.length) {
-      return;
-    }
-
-    launchBossAttack(io, state);
-  }, randomInterval);
-}
-
-function launchBossAttack(io, state) {
-  const bossAtWarning = state.currentBoss;
-
-  // Obtener todos los slots disponibles.
-  const totalSlots = getSlotCount(state.connectedPlayers.length);
-
-  const allSlots = Array.from({ length: totalSlots }, (_, index) => index);
-
-  // Calcular un tercio de todos los slots.
-  const slotsToAttack = Math.max(1, Math.floor(totalSlots / 3));
-
-  // Mezclar todos los slots y seleccionar los amenazados.
-  const shuffledSlots = [...allSlots].sort(() => Math.random() - 0.5);
-
-  const selectedSlots = shuffledSlots.slice(0, slotsToAttack);
-
-  state.dangerousSlots = new Set(selectedSlots);
-
-  console.log("El jefe amenaza las casillas:", selectedSlots);
-
-  // Avisar a todos los clientes.
-  io.emit("bossAttackWarning", selectedSlots);
-
-  // Resolver el ataque después de 2 segundos.
-  state.bossAttackResolveTimer = setTimeout(() => {
-    state.bossAttackResolveTimer = null;
-
-    // Comprobar que seguimos luchando contra el mismo jefe.
-    if (state.currentBoss !== bossAtWarning) return;
-
-    for (const player of state.connectedPlayers) {
-      if (!state.dangerousSlots.has(player.slot)) continue;
-
-      // Aplicar cooldown al jugador afectado.
-      player.cooldownUntil = Date.now() + ATTACK_COOLDOWN;
-
-      io.to(player.socketId).emit("playerCooldown", ATTACK_COOLDOWN);
-
-      console.log(`${player.name} ha recibido el ataque del jefe.`);
-    }
-
-    state.dangerousSlots.clear();
-
-    io.emit("bossAttackEnd");
-
-    // Programar el siguiente ataque.
-    scheduleBossAttack(io, state);
-  }, ATTACK_WARNING_DURATION);
 }
 
 function registerPlayerEvents(io, socket, state) {

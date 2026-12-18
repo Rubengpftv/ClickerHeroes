@@ -3,7 +3,7 @@
     {
       "id": 1,
       "name": "Jabalí salvaje",
-      "hp": 0,
+      "hp": 81.64,
       "maxhp": 100,
       "avatar": "/Imagenes/Jabali.gif",
       "scale": 1,
@@ -169,7 +169,7 @@
       "name": "asd",
       "level": 17,
       "color": "#3498db",
-      "score": 3433,
+      "score": 3437,
       "damage": 4.594972986357222,
       "avatar": "mage"
     },
