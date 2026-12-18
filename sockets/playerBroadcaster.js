@@ -27,4 +27,4 @@ function broadcastPlayers(io, players, connectedPlayers) {
   io.emit("playersUpdate", playersList);
 }
 
-module.exports = broadcastPlayers;
+export default broadcastPlayers;

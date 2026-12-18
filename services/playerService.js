@@ -1,5 +1,5 @@
-const normalizeName = require("../utils/normalizeName");
-const { randomUUID } = require("node:crypto");
+import normalizeName from "../utils/normalizeName.js";
+import { randomUUID } from "node:crypto";
 
 //Comprobar si un jugador esta conectado.
 function isPlayerConnected(connectedPlayers, name) {
@@ -70,7 +70,7 @@ function incrementPlayerScore(players, playerId) {
   return player;
 }
 
-module.exports = {
+export {
   isPlayerConnected,
   findPlayerByName,
   getOrCreatePlayer,

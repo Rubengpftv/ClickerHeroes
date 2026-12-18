@@ -1,5 +1,8 @@
-const fs = require("node:fs");
-const { join } = require("node:path");
+import fs from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const dbPath = join(__dirname, "../db.json");
 
@@ -8,7 +11,17 @@ function loadDatabase() {
 }
 
 function saveDatabase(db) {
-  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  const tempPath = `${dbPath}.tmp`;
+
+  const json = JSON.stringify(db, null, 2);
+
+  if (!json) {
+    throw new Error("No se pudo serializar la base de datos");
+  }
+
+  fs.writeFileSync(tempPath, json, "utf8");
+
+  fs.renameSync(tempPath, dbPath);
 }
 
-module.exports = { loadDatabase, saveDatabase };
+export { loadDatabase, saveDatabase };

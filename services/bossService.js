@@ -10,4 +10,4 @@ function damageBoss(boss, damage = 1) {
   };
 }
 
-module.exports = { damageBoss };
+export { damageBoss };

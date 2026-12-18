@@ -3,7 +3,7 @@
     {
       "id": 1,
       "name": "Jabalí salvaje",
-      "hp": 84.27,
+      "hp": 0,
       "maxhp": 100,
       "avatar": "/Imagenes/Jabali.gif",
       "scale": 1,
@@ -21,7 +21,7 @@
     {
       "id": 3,
       "name": "Jefe bandido",
-      "hp": 199.58999999999983,
+      "hp": 0,
       "maxhp": 225,
       "avatar": "/Imagenes/jefe-bandido.gif",
       "scale": 1,
@@ -30,8 +30,8 @@
     {
       "id": 4,
       "name": "Caballero desterrado",
-      "hp": 676,
-      "maxhp": 676,
+      "hp": 0,
+      "maxhp": 338,
       "avatar": "/Imagenes/caballero.gif",
       "scale": 1,
       "baseMaxHp": 338
@@ -39,243 +39,193 @@
     {
       "id": 5,
       "name": "Orco guerrero",
-      "hp": 0,
+      "hp": 495.65,
       "maxhp": 506,
       "avatar": "/Imagenes/orco-warrior.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 506
     },
     {
       "id": 6,
       "name": "Orco berserker",
-      "hp": 0,
+      "hp": 759,
       "maxhp": 759,
       "avatar": "/Imagenes/orco-berserker.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 759
     },
     {
       "id": 7,
       "name": "Orco jinete de huargo",
-      "hp": 0,
+      "hp": 1139,
       "maxhp": 1139,
       "avatar": "/Imagenes/orco-lobo.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 1139
     },
     {
       "id": 8,
       "name": "Ogro salvaje",
-      "hp": 0,
+      "hp": 1709,
       "maxhp": 1709,
       "avatar": "/Imagenes/ogro.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 1709
     },
     {
       "id": 9,
       "name": "Troll de cueva",
-      "hp": 0,
+      "hp": 2563,
       "maxhp": 2563,
       "avatar": "/Imagenes/troll.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 2563
     },
     {
       "id": 10,
       "name": "Araña gigante",
-      "hp": 0,
+      "hp": 3844,
       "maxhp": 3844,
       "avatar": "/Imagenes/spider.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 3844
     },
     {
       "id": 11,
       "name": "Cocatriz",
-      "hp": 0,
+      "hp": 5767,
       "maxhp": 5767,
       "avatar": "/Imagenes/cocatriz.gif",
-      "scale": 1.5
+      "scale": 1.5,
+      "baseMaxHp": 5767
     },
     {
       "id": 12,
       "name": "Gólem de piedra",
-      "hp": 0,
+      "hp": 8650,
       "maxhp": 8650,
       "avatar": "/Imagenes/golem.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 8650
     },
     {
       "id": 13,
       "name": "Minotauro ancestral",
-      "hp": 0,
+      "hp": 12975,
       "maxhp": 12975,
       "avatar": "/Imagenes/minotauro.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 12975
     },
     {
       "id": 14,
       "name": "Gigante de escarcha",
-      "hp": 0,
+      "hp": 19462,
       "maxhp": 19462,
       "avatar": "/Imagenes/gigante.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 19462
     },
     {
       "id": 15,
       "name": "Demonio del abismo",
-      "hp": 0,
+      "hp": 29193,
       "maxhp": 29193,
       "avatar": "/Imagenes/demonio.gif",
-      "scale": 1.6
+      "scale": 1.6,
+      "baseMaxHp": 29193
     },
     {
       "id": 16,
       "name": "Hidra de siete cabezas",
-      "hp": 0,
+      "hp": 43789,
       "maxhp": 43789,
       "avatar": "/Imagenes/hidra.gif",
-      "scale": 1
+      "scale": 1,
+      "baseMaxHp": 43789
     }
   ],
   "players": [
     {
-      "id": "7dcd4e49-0f0a-46f6-8d60-3b931802e82d",
-      "name": "ruben",
-      "level": 1,
+      "id": "29b66ecc-705a-4d7a-8a01-f4557bee1cc6",
+      "name": "Ruben",
+      "level": 5,
       "color": "#3498db",
-      "score": 223,
-      "avatar": "warrior"
+      "score": 1116,
+      "damage": 1.4641000000000006,
+      "avatar": "mage"
     },
     {
-      "id": "a1169ee8-3c21-459b-8417-869ea63e4551",
-      "name": "juan",
-      "level": 1,
+      "id": "cc9c1caa-f054-46be-ad80-ead8d35e8d95",
+      "name": "ak",
+      "level": 4,
       "color": "#3498db",
-      "score": 21
+      "score": 326,
+      "damage": 1.3310000000000004,
+      "avatar": "mage"
     },
     {
-      "id": "edbb7923-571d-40ae-bf3b-e88bd1fb0688",
+      "id": "0516e7c0-40d7-4408-bcdc-04ed9ff62a0a",
       "name": "asd",
-      "level": 8,
+      "level": 14,
       "color": "#3498db",
-      "score": 713,
-      "avatar": "mage",
-      "damage": 1.2100000000000002
+      "score": 2797,
+      "damage": 3.4522712143931042,
+      "avatar": "mage"
     },
     {
-      "id": "55f94ba3-df9b-400b-8fcd-6f2b26979cf7",
-      "name": "pedro",
-      "level": 1,
-      "color": "#3498db",
-      "score": 0
-    },
-    {
-      "id": "85925cb5-6b81-4dd1-98c5-862c522aecdd",
-      "name": "pepito",
-      "level": 1,
-      "color": "#3498db",
-      "score": 0
-    },
-    {
-      "id": "e70ec6e1-908c-4d18-9fc4-bbb6d844c538",
-      "name": "carlos",
-      "level": 1,
-      "color": "#3498db",
-      "score": 0
-    },
-    {
-      "id": "eb041ada-9e71-4eb3-b659-54c94de06890",
-      "name": "avatar",
-      "level": 1,
-      "color": "#3498db",
-      "score": 17,
-      "avatar": "warrior"
-    },
-    {
-      "id": "1adbad16-d048-4177-83b0-8ed34c2af871",
+      "id": "e8788236-3151-40d9-8095-d3238b82d2ea",
       "name": "qwe",
+      "level": 1,
+      "color": "#3498db",
+      "score": 6,
+      "damage": 1,
+      "avatar": "mage"
+    },
+    {
+      "id": "9de50238-b6c5-4682-a549-42b5a3198882",
+      "name": "ytr",
       "level": 2,
       "color": "#3498db",
-      "score": 254,
-      "avatar": "mage",
-      "damage": 1
+      "score": 116,
+      "damage": 1.1,
+      "avatar": "archer"
     },
     {
-      "id": "8f47aeeb-63d4-4bde-86f7-89069d4e752a",
+      "id": "4bfd2834-9c06-45dc-b45b-eb738afcd09c",
+      "name": "asdf",
+      "level": 1,
+      "color": "#3498db",
+      "score": 2,
+      "damage": 1,
+      "avatar": "mage"
+    },
+    {
+      "id": "df376dcc-7560-41e3-a768-6eadf81be9a5",
       "name": "dsa",
       "level": 1,
       "color": "#3498db",
-      "score": 3,
-      "avatar": "archer"
-    },
-    {
-      "id": "f008885e-6cad-458d-8a72-45800ce4945f",
-      "name": "ert",
-      "level": 1,
-      "color": "#3498db",
-      "score": 1,
-      "avatar": "druid"
-    },
-    {
-      "id": "a51e4821-28ed-43e1-834a-107592eab669",
-      "name": "ertdf",
-      "level": 1,
-      "color": "#3498db",
-      "score": 0,
-      "avatar": "warrior"
-    },
-    {
-      "id": "d520c21c-9418-4737-99f5-ad06738a1b15",
-      "name": "yui",
-      "level": 1,
-      "color": "#3498db",
-      "score": 0,
+      "score": 12,
+      "damage": 1,
       "avatar": "mage"
     },
     {
-      "id": "e0c3ef87-14fb-4e16-8e23-bcd14152db7c",
-      "name": "fgh",
+      "id": "59e1c6e2-5b31-493f-8e28-1f9336f27867",
+      "name": "rty",
       "level": 1,
       "color": "#3498db",
-      "score": 0,
+      "score": 22,
+      "damage": 1,
       "avatar": "mage"
     },
     {
-      "id": "469bec9c-59ff-4d59-a511-07436ca62d32",
-      "name": "hg",
+      "id": "80e3ae3c-c411-463e-814d-8bd96c716655",
+      "name": "a",
       "level": 1,
       "color": "#3498db",
-      "score": 0,
+      "score": 7,
+      "damage": 1,
       "avatar": "mage"
-    },
-    {
-      "id": "69d72921-20e3-4cb6-bf2a-1696df9b0c9f",
-      "name": "mnb",
-      "level": 1,
-      "color": "#3498db",
-      "score": 0,
-      "avatar": "archer"
-    },
-    {
-      "id": "ee58cc15-c42f-4c3b-8b9d-cb1338034fba",
-      "name": "wer",
-      "level": 1,
-      "color": "#3498db",
-      "score": 0,
-      "avatar": "druid"
-    },
-    {
-      "id": "02690199-4cbf-45d5-9240-72cbfa6a4f69",
-      "name": "wsa",
-      "level": 1,
-      "color": "#3498db",
-      "score": 0,
-      "avatar": "mage"
-    },
-    {
-      "id": "4d70fc01-e224-4e5c-a077-a147b56b858b",
-      "name": "ghjh",
-      "level": 2,
-      "color": "#3498db",
-      "score": 40,
-      "avatar": "archer",
-      "damage": 1
     }
   ]
 }

@@ -1,5 +1,5 @@
 //Aqui esta la logica de creacion de los slots, si hay 1 player, 3 slots, si hay 2 o 3 6 slots, si hay 4 o mas 15 slots
-import getSlotCount from "./slotService.js";
+import getSlotCount from "../shared/slotService.js";
 
 function buildSlots(players) {
   const slotCount = getSlotCount(players.length);
@@ -74,7 +74,7 @@ function calculateSlotPositions(slots) {
 }
 
 //Esta funcion pinta los players en pantalla
-function renderPlayers(players, socket) {
+function renderPlayers(players, socket, dangerousSlots = []) {
   const playersContainer = document.getElementById("players-container");
 
   const onlinePlayers = players.filter((player) => player.online);
@@ -86,6 +86,10 @@ function renderPlayers(players, socket) {
     const slotElement = document.createElement("div");
 
     slotElement.classList.add("player-slot");
+
+    if (dangerousSlots.includes(slot.id)) {
+      slotElement.classList.add("danger");
+    }
 
     slotElement.style.left = `${slot.x}%`;
     slotElement.style.top = `${slot.y}%`;
@@ -100,6 +104,13 @@ function renderPlayers(players, socket) {
       avatarElement.alt = slot.player.avatar;
 
       slotElement.appendChild(avatarElement);
+
+      // Nombre del jugador debajo del avatar.
+      const nameElement = document.createElement("span");
+      nameElement.classList.add("player-name");
+      nameElement.textContent = slot.player.name;
+
+      slotElement.appendChild(nameElement);
     } else {
       slotElement.classList.add("empty");
 

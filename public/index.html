@@ -44,12 +44,32 @@
       </form>
     </div>
     <header class="players-header">
-      <div id="top-players"></div>
-
-      <button id="players-toggle" aria-label="Mostrar jugadores">☰</button>
+      <button id="reset-button" type="button">Reiniciar</button>
+      <button
+        id="music-toggle"
+        type="button"
+        aria-label="Silenciar música"
+        title="Silenciar música"
+      >
+        🔊
+      </button>
+      <button
+        id="players-toggle"
+        aria-label="Ocultar jugadores"
+        aria-expanded="true"
+      >
+        ☰ Jugadores
+      </button>
     </header>
-
-    <aside id="players-panel" hidden>
+    <div id="treasure-container" hidden>
+      <img
+        id="treasure-image"
+        src="/Imagenes/cofre.png"
+        alt="Cofre del tesoro"
+      />
+      <span>¡500 puntos!</span>
+    </div>
+    <aside id="players-panel">
       <h3>Jugadores</h3>
       <ul id="players-list"></ul>
     </aside>
@@ -69,7 +89,41 @@
         <img id="boss-avatar" alt="Jefe actual" />
       </section>
     </main>
+    <div id="game-completed" hidden>
+      <div id="game-completed-content">
+        <h1>¡Enhorabuena!</h1>
+
+        <p>Enhorabuena, has finalizado Clicker Heroes</p>
+
+        <button id="victory-reset-button" type="button">Reiniciar</button>
+      </div>
+    </div>
+    <div id="click-cooldown" hidden></div>
     <script src="/socket.io/socket.io.js"></script>
     <script type="module" src="client.js"></script>
+    <audio id="background-music" loop>
+      <source src="/audio/background-music.mp3" type="audio/mpeg" />
+    </audio>
+    <footer id="game-footer">
+      <span>Developed by <strong>ImeractiveSoftware</strong></span>
+      <span>
+        Music By:
+        <a
+          href="https://pixabay.com/users/nickpanek-38266323/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          NickPanek
+        </a>
+      </span>
+      <a
+        href="https://creativecommons.org/licenses/by/4.0/"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Creative Commons Attribution 4.0 International"
+      >
+        CC BY 4.0
+      </a>
+    </footer>
   </body>
 </html>

@@ -1,14 +1,25 @@
-const {
+import {
   isPlayerConnected,
   getOrCreatePlayer,
   incrementPlayerScore,
-} = require("../services/playerService");
+} from "../services/playerService.js";
 
-const broadcastPlayers = require("./playerBroadcaster");
-const { damageBoss } = require("../services/bossService");
-const { saveDatabase } = require("../services/databaseService");
+import broadcastPlayers from "./playerBroadcaster.js";
+import { damageBoss } from "../services/bossService.js";
+import { saveDatabase } from "../services/databaseService.js";
+import getSlotCount from "../shared/slotService.js";
+import {
+  scheduleTreasure,
+  claimTreasure,
+  clearTreasure,
+} from "../services/treasureService.js";
 
 const LEVEL_DAMAGE_BONUS = 0.1;
+const ATTACK_MIN_INTERVAL = 10_000;
+const ATTACK_MAX_INTERVAL = 20_000;
+const ATTACK_WARNING_DURATION = 2_000;
+const ATTACK_COOLDOWN = 3_000;
+const ATTACK_SLOT_PERCENTAGE = 0.3;
 
 function prepareBoss(boss, playerCount) {
   const baseMaxHp = boss.baseMaxHp ?? boss.maxhp;
@@ -18,13 +29,54 @@ function prepareBoss(boss, playerCount) {
   boss.hp = boss.maxhp;
 }
 
+function resetGame(io, state) {
+  cancelBossAttack(io, state);
+
+  // Restaurar la vida de todos los bosses.
+  for (const boss of state.db.bosses) {
+    prepareBoss(boss, state.connectedPlayers.length);
+  }
+
+  // Volver al primer boss.
+  state.currentBoss = state.db.bosses[0];
+
+  // Limpiar estados de la partida anterior.
+  state.bossParticipants.clear();
+  state.resetVotes.clear();
+  state.isGameCompleted = false;
+
+  saveDatabase(state.db);
+
+  // Sincronizar el reinicio con todos los clientes.
+  io.emit("gameReset", state.currentBoss);
+
+  scheduleBossAttack(io, state);
+}
+function checkResetVotes(io, state) {
+  const connectedIds = state.connectedPlayers.map((player) => player.id);
+
+  if (connectedIds.length === 0) return;
+
+  const allVoted = connectedIds.every((id) => state.resetVotes.has(id));
+
+  if (allVoted) {
+    resetGame(io, state);
+  }
+}
+
 function newBoss(io, state) {
+  cancelBossAttack(io, state);
   const nextBoss = state.db.bosses.find(
     (boss) => boss.id === state.currentBoss.id + 1,
   );
 
   if (!nextBoss) {
     console.log("¡Todos los jefes han sido derrotados!");
+
+    state.isGameCompleted = true;
+
+    io.emit("gameCompleted");
+
     return;
   }
 
@@ -39,6 +91,93 @@ function newBoss(io, state) {
   saveDatabase(state.db);
 
   io.emit("newBoss", state.currentBoss);
+  scheduleBossAttack(io, state);
+}
+
+function cancelBossAttack(io, state) {
+  clearTimeout(state.bossAttackTimer);
+  clearTimeout(state.bossAttackResolveTimer);
+
+  state.bossAttackTimer = null;
+  state.bossAttackResolveTimer = null;
+
+  state.dangerousSlots.clear();
+
+  io.emit("bossAttackEnd");
+}
+
+function scheduleBossAttack(io, state) {
+  // No programar otro ataque si ya hay uno pendiente.
+  if (state.bossAttackTimer) return;
+
+  if (state.currentBoss.hp <= 0 || !state.connectedPlayers.length) {
+    return;
+  }
+
+  const randomInterval =
+    Math.floor(
+      Math.random() * (ATTACK_MAX_INTERVAL - ATTACK_MIN_INTERVAL + 1),
+    ) + ATTACK_MIN_INTERVAL;
+
+  state.bossAttackTimer = setTimeout(() => {
+    state.bossAttackTimer = null;
+
+    if (state.currentBoss.hp <= 0 || !state.connectedPlayers.length) {
+      return;
+    }
+
+    launchBossAttack(io, state);
+  }, randomInterval);
+}
+
+function launchBossAttack(io, state) {
+  const bossAtWarning = state.currentBoss;
+
+  // Obtener todos los slots disponibles.
+  const totalSlots = getSlotCount(state.connectedPlayers.length);
+
+  const allSlots = Array.from({ length: totalSlots }, (_, index) => index);
+
+  // Calcular un tercio de todos los slots.
+  const slotsToAttack = Math.max(1, Math.floor(totalSlots / 3));
+
+  // Mezclar todos los slots y seleccionar los amenazados.
+  const shuffledSlots = [...allSlots].sort(() => Math.random() - 0.5);
+
+  const selectedSlots = shuffledSlots.slice(0, slotsToAttack);
+
+  state.dangerousSlots = new Set(selectedSlots);
+
+  console.log("El jefe amenaza las casillas:", selectedSlots);
+
+  // Avisar a todos los clientes.
+  io.emit("bossAttackWarning", selectedSlots);
+
+  // Resolver el ataque después de 2 segundos.
+  state.bossAttackResolveTimer = setTimeout(() => {
+    state.bossAttackResolveTimer = null;
+
+    // Comprobar que seguimos luchando contra el mismo jefe.
+    if (state.currentBoss !== bossAtWarning) return;
+
+    for (const player of state.connectedPlayers) {
+      if (!state.dangerousSlots.has(player.slot)) continue;
+
+      // Aplicar cooldown al jugador afectado.
+      player.cooldownUntil = Date.now() + ATTACK_COOLDOWN;
+
+      io.to(player.socketId).emit("playerCooldown", ATTACK_COOLDOWN);
+
+      console.log(`${player.name} ha recibido el ataque del jefe.`);
+    }
+
+    state.dangerousSlots.clear();
+
+    io.emit("bossAttackEnd");
+
+    // Programar el siguiente ataque.
+    scheduleBossAttack(io, state);
+  }, ATTACK_WARNING_DURATION);
 }
 
 function registerPlayerEvents(io, socket, state) {
@@ -73,9 +212,6 @@ function registerPlayerEvents(io, socket, state) {
       return socket.emit("registrationError", "Este jugador ya está conectado");
     }
     const { player, changed } = getOrCreatePlayer(db.players, name, avatar);
-    if (changed) {
-      saveDatabase(db);
-    }
 
     socket.data.playerId = player.id;
     console.log("PLAYER ID ASIGNADO:", socket.data.playerId);
@@ -105,9 +241,77 @@ function registerPlayerEvents(io, socket, state) {
     }
 
     broadcastPlayers(io, db.players, connectedPlayers);
+    scheduleBossAttack(io, state);
     socket.emit("registrationSuccess");
+    // Si ya había un cofre activo, informar al nuevo jugador.
+    if (state.treasureActive) {
+      socket.emit("treasureSpawned");
+    }
+
+    // Programar una aparición si todavía no existe ninguna pendiente.
+    scheduleTreasure(io, state);
+
     console.log("Jugador registrado:", player.name, socket.id);
     console.log("Conectados:", connectedPlayers.length);
+  });
+
+  // Evento para solicitar el reinicio de la partida.
+  socket.on("requestReset", () => {
+    const playerId = socket.data.playerId;
+
+    // Solo pueden votar jugadores registrados.
+    if (!playerId) return;
+
+    // Evitar solicitudes duplicadas.
+    state.resetVotes.add(playerId);
+
+    const totalPlayers = connectedPlayers.length;
+    const votes = state.resetVotes.size;
+
+    console.log(`Votos para reiniciar: ${votes}/${totalPlayers}`);
+
+    // Informar a todos del progreso de la votación.
+    io.emit("resetVoteUpdate", {
+      votes,
+      totalPlayers,
+    });
+
+    checkResetVotes(io, state);
+  });
+
+  // Evento para recoger el cofre del tesoro.
+  socket.on("claimTreasure", () => {
+    const playerId = socket.data.playerId;
+
+    // Comprobar que el jugador está registrado y conectado.
+    const connectedPlayer = connectedPlayers.find(
+      (player) => player.id === playerId && player.socketId === socket.id,
+    );
+
+    if (!connectedPlayer) return;
+
+    // Intentar reclamar la recompensa.
+    const player = claimTreasure(state, playerId);
+
+    // Si otro jugador ya lo ha recogido, no hacer nada.
+    if (!player) return;
+
+    console.log(`${player.name} ha recogido el cofre: +500 puntos`);
+
+    // Comunicar a todos quién ha conseguido la recompensa.
+    io.emit("treasureClaimed", {
+      playerName: player.name,
+      reward: 500,
+    });
+
+    // Actualizar el ranking de todos los clientes.
+    broadcastPlayers(io, db.players, connectedPlayers);
+
+    // Guardar la nueva puntuación.
+    saveDatabase(db);
+
+    // Programar la siguiente aparición.
+    scheduleTreasure(io, state);
   });
 
   // Evento para cambiar de slot
@@ -132,6 +336,22 @@ function registerPlayerEvents(io, socket, state) {
 
   //evento de click
   socket.on("playerClick", () => {
+    if (state.isGameCompleted) return;
+
+    const connectedPlayer = connectedPlayers.find(
+      (player) => player.socketId === socket.id,
+    );
+
+    if (!connectedPlayer) return;
+
+    // Comprobar si el jugador está en cooldown.
+    const remainingCooldown = (connectedPlayer.cooldownUntil ?? 0) - Date.now();
+
+    if (remainingCooldown > 0) {
+      socket.emit("clickBlocked", remainingCooldown);
+      return;
+    }
+
     const player = incrementPlayerScore(db.players, socket.data.playerId);
 
     if (!player) {
@@ -175,9 +395,9 @@ function registerPlayerEvents(io, socket, state) {
 
       // Crear el siguiente jefe y calcular su vida.
       newBoss(io, state);
+      saveDatabase(db);
     }
 
-    saveDatabase(db);
     broadcastPlayers(io, db.players, connectedPlayers);
   });
 
@@ -193,10 +413,20 @@ function registerPlayerEvents(io, socket, state) {
     if (index !== -1) {
       connectedPlayers.splice(index, 1);
     }
+
+    if (connectedPlayers.length === 0) {
+      clearTreasure(state);
+    }
+
+    // Eliminar su voto si había solicitado reiniciar.
+    state.resetVotes.delete(playerId);
+
+    // Comprobar si los jugadores restantes ya han votado.
+    checkResetVotes(io, state);
     console.log("Jugador desconectado:", playerId, socket.id);
 
     broadcastPlayers(io, db.players, connectedPlayers);
   });
 }
 
-module.exports = registerPlayerEvents;
+export default registerPlayerEvents;

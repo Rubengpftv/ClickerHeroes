@@ -7,4 +7,4 @@ function normalizeName(name) {
     .trim();
 }
 
-module.exports = normalizeName;
+export default normalizeName;
