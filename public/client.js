@@ -2,56 +2,20 @@ import renderBoss from "./js/renderBoss.js";
 import setupPlayerRegister from "./js/playerRegister.js";
 import renderPlayers from "./js/renderPlayers.js";
 import renderPlayerList from "./js/renderPlayerList.js";
+import setupMusicEvents from "./js/musicEvents.js";
+import setupTreasureEvents from "./js/treasureEvents.js";
 
 const socket = io();
 
-const backgroundMusic = document.getElementById("background-music");
-const musicToggle = document.getElementById("music-toggle");
-let isMusicMuted = false;
-musicToggle.addEventListener("click", () => {
-  isMusicMuted = !isMusicMuted;
+const startBackgroundMusic = setupMusicEvents();
 
-  backgroundMusic.muted = isMusicMuted;
-
-  musicToggle.textContent = isMusicMuted ? "🔇" : "🔊";
-  musicToggle.setAttribute(
-    "aria-label",
-    isMusicMuted ? "Activar música" : "Silenciar música",
-  );
-  musicToggle.title = isMusicMuted ? "Activar música" : "Silenciar música";
-});
-
-backgroundMusic.volume = 0.25;
-
-function startBackgroundMusic() {
-  backgroundMusic.play().catch(console.error);
-}
-
-const treasureContainer = document.getElementById("treasure-container");
-
-let treasureVisible = false;
-// Mostrar el cofre.
-socket.on("treasureSpawned", () => {
-  treasureVisible = true;
-  treasureContainer.hidden = false;
-});
-
-// Ocultar el cofre cuando alguien lo recoge.
-socket.on("treasureClaimed", ({ playerName, reward }) => {
-  treasureVisible = false;
-  treasureContainer.hidden = true;
-
-  console.log(`${playerName} ha conseguido ${reward} puntos.`);
-});
-treasureContainer.addEventListener("click", () => {
-  if (!isRegistered || !treasureVisible) return;
-
-  socket.emit("claimTreasure");
-});
 let isRegistered = false;
+
 let lastPlayers = [];
 let dangerousSlots = [];
 let clickCooldownUntil = 0;
+
+setupTreasureEvents(socket, () => isRegistered);
 
 setupPlayerRegister(socket, () => {
   isRegistered = true;
